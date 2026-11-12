@@ -25,14 +25,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun RoleSelector(){
+fun RoleSelector(selectedOption: String, onOptionSelected: (String) -> Unit){
     val options = listOf<String>(
         "Frontend", "Backend", "Mobile", "Fullstack"
     )
 
     //selectedOption representa el valor actual y onOptionSelected escribe el nuevo valor seleccionado
     //El valor inicial sera el primer elemento de la lista (no importa mucho porque va a cambiar)
-    val (selectedOption, onOptionSelected) = rememberSaveable() { mutableStateOf(options[0]) }
+    //val (selectedOption, onOptionSelected) = rememberSaveable() { mutableStateOf(options[0]) }
 
     Column(
         //Indica que el grupo de elementos es un radioGroup

@@ -19,9 +19,9 @@ import java.util.Locale
 import kotlin.math.roundToLong
 
 @Composable
-fun ExperienceSlider(){
+fun ExperienceSlider(sliderValue: Float, onExperienceChange: (Float) -> Unit){
     //Lo situamos inicialmente a la mitad del valor total que puede alcanzar
-    var sliderValue by rememberSaveable { mutableStateOf(50f) }
+    //var sliderValue by rememberSaveable { mutableStateOf(50f) }
 
     Column(
         modifier = Modifier
@@ -38,7 +38,7 @@ fun ExperienceSlider(){
 
         Slider(
             value = sliderValue,
-            onValueChange = { newValue -> sliderValue = newValue },
+            onValueChange = onExperienceChange,
             valueRange = 0f..100f, //Rango de valores (mínimo y máximo)
         )
     }

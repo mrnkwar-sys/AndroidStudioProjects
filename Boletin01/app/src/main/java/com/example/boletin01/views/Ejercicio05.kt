@@ -25,8 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun RegisterForm(){
-    var email by rememberSaveable { mutableStateOf("") }
+fun RegisterForm(email: String, onEmailChange: (String) -> Unit){
     var password by rememberSaveable { mutableStateOf("") }
 
     OutlinedTextField(
@@ -34,9 +33,7 @@ fun RegisterForm(){
             Text("Email")
         },
         value = email,
-        onValueChange = {
-            email = it
-        },
+        onValueChange = onEmailChange,
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Email,

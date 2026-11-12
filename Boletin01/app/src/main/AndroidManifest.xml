@@ -23,6 +23,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".DetailsCardActivity"
+            android:exported="false"
+            android:label="@string/title_activity_details_card"
+            android:theme="@style/Theme.Boletin01"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
