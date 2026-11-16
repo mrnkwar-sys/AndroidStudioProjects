@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import com.example.boletin01.views.ProfileHeader
 import com.example.boletin01.views.ProfileSummaryCard
 import com.example.boletin01.views.RegisterForm
 import com.example.boletin01.views.RoleSelector
+import com.example.boletin01.views.SubmitButton
 import com.example.boletin01.views.TechInterests
 import com.example.boletin01.views.UserNameInput
 
@@ -41,8 +43,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Boletin01Theme {
-                DevConnectApp()
+            var isDarkMode by remember { mutableStateOf(false) }
+
+            Boletin01Theme(darkTheme = isDarkMode) {
+                DevConnectApp(
+                    isDarkMode = isDarkMode,
+                    onThemeChange = { isDarkMode = it }
+                )
             }
         }
     }
@@ -58,7 +65,8 @@ fun MainScreen(
     selectedRole: String,
     onRoleSelected: (String) -> Unit,
     experience: Float,
-    onExperienceChange: (Float) -> Unit
+    onExperienceChange: (Float) -> Unit,
+    onShowSnackbar: () -> Unit = {}
 ){
     //Guarda y recuerda el estado del scroll
     val scrollState = rememberScrollState()
@@ -97,8 +105,18 @@ fun MainScreen(
             onExperienceChange = onExperienceChange
         )
 
+        SubmitButton(
+            enabled = userName.isNotBlank() && email.isNotBlank(),
+            onClick = {
+                onShowSnackbar()
+            }
+        )
+
         Button(
-            onClick = { showSummary = true },
+            onClick = {
+                showSummary = true
+                onShowSnackbar()
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Mostrar resumen")

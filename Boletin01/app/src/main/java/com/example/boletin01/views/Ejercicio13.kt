@@ -1,5 +1,8 @@
 package com.example.boletin01.views
 
+import android.R
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,22 +16,31 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.boletin01.MainScreen
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DevConnectApp(){
+fun DevConnectApp(
+    isDarkMode: Boolean = false,
+    onThemeChange: (Boolean) -> Unit = {}
+){
     //Controla la visibilidad del dialogo
     var showDialog by remember { mutableStateOf(false) }
 
@@ -38,22 +50,50 @@ fun DevConnectApp(){
     var selectedRole by rememberSaveable { mutableStateOf("Frontend") }
     var experience by rememberSaveable { mutableStateOf(0f) }
 
+    //Estado del snackbar y alcance de las corrutinas
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
         topBar = {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.primaryContainer,
                 shadowElevation = 4.dp
             ) {
-                Text(
-                    text = "DevConnect",
-                    style = MaterialTheme.typography.titleLarge,
+                Row(
                     modifier = Modifier
-                        //Evita que la barra de hora/bateria tape el texto
+                        .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(16.dp)
-                )
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ){
+                    Text(
+                        text = "DevConnect",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = if (isDarkMode) "Oscuro" else "Claro",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Switch(
+                            checked = isDarkMode,
+                            onCheckedChange = onThemeChange
+                        )
+                    }
+                }
             }
         },
         floatingActionButton = {
@@ -79,7 +119,13 @@ fun DevConnectApp(){
             selectedRole = selectedRole,
             onRoleSelected = { selectedRole = it },
             experience = experience,
-            onExperienceChange = { experience = it }
+            onExperienceChange = { experience = it },
+            //Lanza la corrutina para mostrar el snackbar
+            onShowSnackbar = {
+                scope.launch {
+                    snackbarHostState.showSnackbar("Perfil guardado correctamente")
+                }
+            }
         )
 
         if (showDialog){
