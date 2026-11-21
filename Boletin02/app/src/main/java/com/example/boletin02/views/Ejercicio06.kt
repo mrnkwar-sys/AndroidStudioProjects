@@ -42,8 +42,9 @@ fun Contador(){
                 onClick = {
                     if (numero < 10) {
                         numero++
-                    } else {
-                        Toast.makeText(context, "¡Máximo alcanzado!", Toast.LENGTH_SHORT)
+                    }
+                    if (numero == 10) {
+                        Toast.makeText(context, "¡Máximo alcanzado!", Toast.LENGTH_SHORT).show()
                     }
                 }
             ) {
@@ -51,14 +52,22 @@ fun Contador(){
             }
             Button(
                 onClick = {
-                    if (numero > 0 || numero <= 10) {
+                    if (numero in 1..10) {
                         numero--
-                    } else {
-                        Toast.makeText(context, "¡Mínimo alcanzado!", Toast.LENGTH_SHORT)
+                    }
+                    if (numero == 0){
+                        Toast.makeText(context, "¡Mínimo alcanzado!", Toast.LENGTH_SHORT).show()
                     }
                 }
             ) {
                 Text(text = "-")
+            }
+            Button(
+                onClick = {
+                    numero = 0
+                }
+            ) {
+                Text("Reiniciar")
             }
         }
     }

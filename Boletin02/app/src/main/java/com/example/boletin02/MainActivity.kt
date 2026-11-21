@@ -24,6 +24,7 @@ import com.example.boletin02.views.FrasesAleatorias
 import com.example.boletin02.views.PresentationCard
 import com.example.boletin02.views.SaludoScreen
 import com.example.boletin02.views.TarjetaPerfilInteractiva
+import com.example.boletin02.views.TextoAjustable
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,5 +60,6 @@ fun MainScreen(
         CambiarColor()
         TarjetaPerfilInteractiva()
         Contador()
+        TextoAjustable()
     }
 }
