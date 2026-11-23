@@ -18,9 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.boletin02.ui.theme.Boletin02Theme
+import com.example.boletin02.views.AlternadorTema
 import com.example.boletin02.views.CambiarColor
+import com.example.boletin02.views.CitaDelDia
 import com.example.boletin02.views.Contador
 import com.example.boletin02.views.FrasesAleatorias
+import com.example.boletin02.views.GaleriaSimple
 import com.example.boletin02.views.PresentationCard
 import com.example.boletin02.views.SaludoScreen
 import com.example.boletin02.views.TarjetaPerfilInteractiva
@@ -61,5 +64,8 @@ fun MainScreen(
         TarjetaPerfilInteractiva()
         Contador()
         TextoAjustable()
+        AlternadorTema()
+        GaleriaSimple()
+        CitaDelDia()
     }
 }
