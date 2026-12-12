@@ -26,3 +26,4 @@ rootProject.name = "Boletin02"
 include(":app")
 include(":app")
 include(":app")
+include(":app")
