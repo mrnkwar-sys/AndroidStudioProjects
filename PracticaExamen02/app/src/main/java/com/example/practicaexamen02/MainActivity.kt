@@ -1,5 +1,6 @@
 package com.example.practicaexamen02
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +19,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
+
+        configureEvents()
     }
 
     private fun processForm(){
@@ -37,9 +40,46 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        val fareType = obtainFareName()
+        val farePrice = obtainFarePrice()
+
+        navigateToCalculation(name, quantity, fareType, farePrice)
     }
 
+    //Traduce el RadioButton marcado a texto
     private fun obtainFareName(): String {
-        
+        //return when es la combinacion de devolver un valor de una expresion when directamente desde una funcion
+        return when (binding.rgFare.checkedRadioButtonId){
+            binding.rbStudent.id -> "Student"
+            binding.rbVip.id -> "VIP"
+            else -> "Normal"
+        }
+    }
+
+    //Traduce el RadioButton marcado a precio
+    private fun obtainFarePrice(): Double {
+        //La condicion devuelve el id del RadioButton marcado
+        //Devuelve el precio de la opcion cuyo id coincida con el devuelto por la condicion
+        return when (binding.rgFare.checkedRadioButtonId){
+            binding.rbStudent.id -> 5.0
+            binding.rbVip.id -> 12.0
+            else -> 8.0
+        }
+    }
+
+    private fun navigateToCalculation(name: String, quantity: Int, fare: String, price: Double){
+        intent = Intent(this, CalculationActivity::class.java)
+        intent.putExtra("EXTRA_NAME", name)
+        intent.putExtra("EXTRA_QUANTITY", quantity)
+        intent.putExtra("EXTRA_FARE", fare)
+        intent.putExtra("EXTRA_PRICE", price)
+
+        startActivity(intent)
+    }
+
+    private fun configureEvents(){
+        binding.btnNext.setOnClickListener {
+            processForm()
+        }
     }
 }
