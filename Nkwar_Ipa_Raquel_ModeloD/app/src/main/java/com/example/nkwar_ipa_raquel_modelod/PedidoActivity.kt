@@ -1,5 +1,6 @@
 package com.example.nkwar_ipa_raquel_modelod
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +19,11 @@ class PedidoActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityPedidoBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        recibirDatos()
+        mostrarDatos()
+        configurarEventoCancelar()
+        configurarEventoRegistrar()
     }
 
     private fun recibirDatos(){
@@ -28,10 +34,10 @@ class PedidoActivity : AppCompatActivity() {
         binding.tvNumeroMesa.text = "Mesa $numeroMesa"
     }
 
-    private fun obtenerPrecios(comida: String): Double {
-        return when (comida){
-            "Café" -> 1.5
-            "Tostada" -> 1.0
+    private fun obtenerPrecios(): Double {
+        return when (binding.rgComidas.checkedRadioButtonId){
+            binding.rbCafe.id -> 1.5
+            binding.rbTostada.id -> 1.0
             else -> 2.5
         }
     }
@@ -51,11 +57,33 @@ class PedidoActivity : AppCompatActivity() {
             return
         }
 
-        navegarAInicio()
+        val precioUnidadPedido = obtenerPrecios();
+
+        calcularEnviarImporte(comensales, precioUnidadPedido)
     }
 
-    private fun navegarAInicio(){
+    private fun calcularEnviarImporte(comensales: Int, precioUnidad: Double){
+        val total = comensales * precioUnidad
+
+        navegarAInicio(total)
+    }
+
+    private fun navegarAInicio(total: Double){
+        intent = Intent(this, MainActivity::class.java)
+        intent.putExtra("EXTRA_IMPORTE", total)
+
+        startActivity(intent)
+        finish()
+    }
+
+    private fun configurarEventoRegistrar(){
         binding.btnRegistrarPedido.setOnClickListener {
+            procesarFormulario()
+        }
+    }
+
+    private fun configurarEventoCancelar(){
+        binding.btnVolver.setOnClickListener {
             finish()
         }
     }

@@ -8,11 +8,11 @@ import com.example.nkwar_ipa_raquel_modelod.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    public val listaMesas = listOf(
-        Mesa (1, 11, false),
-        Mesa (2, 12, false),
-        Mesa (3, 13, true),
-        Mesa (4, 14,false),
+    public val listaMesas = mutableListOf(
+        Mesa (1, 1, 0, "Café", 0.00, false),
+        Mesa (2, 2, 3, "Café y Tostada", 7.5,true),
+        Mesa (3, 3, 1, "Tostada", 1.0,true),
+        Mesa (4, 4, 0, "Café", 0.0,false),
     )
 
     public val listaNumerosMesa = listOf(
@@ -28,7 +28,10 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         configurarSpinner()
-        configurarEvento()
+        configurarEventoBtn01()
+        configurarEventoBtn02()
+        configurarEventoBtn03()
+        configurarEventoBtn04()
     }
 
     private fun configurarSpinner(){
@@ -39,9 +42,27 @@ class MainActivity : AppCompatActivity() {
         binding.spMesas.adapter = adapter
     }
 
-    private fun configurarEvento(){
-        binding.btnContinuar.setOnClickListener {
-            procesarMesaSeleccionada()
+    private fun configurarEventoBtn01(){
+        binding.btnMesa01.setOnClickListener {
+            procesarMesaSeleccionada(1)
+        }
+    }
+
+    private fun configurarEventoBtn02(){
+        binding.btnMesa02.setOnClickListener {
+            procesarMesaSeleccionada(2)
+        }
+    }
+
+    private fun configurarEventoBtn03(){
+        binding.btnMesa03.setOnClickListener {
+            procesarMesaSeleccionada(3)
+        }
+    }
+
+    private fun configurarEventoBtn04(){
+        binding.btnMesa04.setOnClickListener {
+            procesarMesaSeleccionada(4)
         }
     }
 
@@ -65,8 +86,17 @@ class MainActivity : AppCompatActivity() {
         return null
     }
 
-    private fun procesarMesaSeleccionada(){
-        val mesaSeleccionada: Int = binding.spMesas.selectedItem as Int
+//    private fun getMesaById(id: Int): Mesa? {
+//        for (mesa in listaMesas){
+//            if (mesa.id == id){
+//                return mesa
+//            }
+//        }
+//        return null
+//    }
+
+    private fun procesarMesaSeleccionada(id: Int){
+        val mesaSeleccionada: Int = id
         val objetoMesaSeleccionada = getMesaByNumero(mesaSeleccionada)
 
         navegarAPantalla(objetoMesaSeleccionada)
@@ -88,5 +118,8 @@ class MainActivity : AppCompatActivity() {
  public data class Mesa (
     val id: Int,
     val numMesa: Int,
+    val numComensales: Int,
+    val pedido: String,
+    val importeTotal: Double,
     val isOcupada: Boolean = false
 )
