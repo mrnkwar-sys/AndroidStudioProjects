@@ -24,6 +24,8 @@ import com.example.boletin02update.bloque01.LayoutFlexible
 import com.example.boletin02update.bloque01.PanelSecciones
 import com.example.boletin02update.bloque01.TarjetaPresentacion
 import com.example.boletin02update.bloque01.TarjetaProducto
+import com.example.boletin02update.bloque02.CambiadorColor
+import com.example.boletin02update.bloque02.CitasAleatorias
 import com.example.boletin02update.bloque02.Contador
 import com.example.boletin02update.bloque02.PrimeraInteraccion
 import com.example.boletin02update.ui.theme.Boletin02UpdateTheme
@@ -57,5 +59,7 @@ fun MainScreen(
     ) {
         PrimeraInteraccion()
         Contador()
+        CitasAleatorias()
+        CambiadorColor()
     }
 }
