@@ -28,6 +28,9 @@ import com.example.boletin02update.bloque02.CambiadorColor
 import com.example.boletin02update.bloque02.CampoTextoVivo
 import com.example.boletin02update.bloque02.CitasAleatorias
 import com.example.boletin02update.bloque02.Contador
+import com.example.boletin02update.bloque02.MenuDesplegable
+import com.example.boletin02update.bloque02.MenuDesplegableExposed
+import com.example.boletin02update.bloque02.MostrarOcultarAnimacion
 import com.example.boletin02update.bloque02.PrimeraInteraccion
 import com.example.boletin02update.bloque02.TextoAjustable
 import com.example.boletin02update.ui.theme.Boletin02UpdateTheme
@@ -65,5 +68,8 @@ fun MainScreen(
         CambiadorColor()
         CampoTextoVivo()
         TextoAjustable()
+        MostrarOcultarAnimacion()
+        MenuDesplegable()
+        MenuDesplegableExposed()
     }
 }
