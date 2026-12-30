@@ -8,26 +8,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.boletin02update.bloque01.Estilos
-import com.example.boletin02update.bloque01.FichaPerfil
-import com.example.boletin02update.bloque01.LayoutFlexible
-import com.example.boletin02update.bloque01.PanelSecciones
-import com.example.boletin02update.bloque01.TarjetaPresentacion
-import com.example.boletin02update.bloque01.TarjetaProducto
+import com.example.boletin02update.bloque02.AlternadorVistas
 import com.example.boletin02update.bloque02.CambiadorColor
 import com.example.boletin02update.bloque02.CampoTextoVivo
+import com.example.boletin02update.bloque02.CarruselImagenes
 import com.example.boletin02update.bloque02.CitasAleatorias
 import com.example.boletin02update.bloque02.Contador
+import com.example.boletin02update.bloque02.ContadorAnimadoA
+import com.example.boletin02update.bloque02.ContadorAnimadoB
 import com.example.boletin02update.bloque02.MenuDesplegable
 import com.example.boletin02update.bloque02.MenuDesplegableExposed
 import com.example.boletin02update.bloque02.MostrarOcultarAnimacion
@@ -71,5 +66,9 @@ fun MainScreen(
         MostrarOcultarAnimacion()
         MenuDesplegable()
         MenuDesplegableExposed()
+        CarruselImagenes()
+        AlternadorVistas()
+        ContadorAnimadoA()
+        ContadorAnimadoB()
     }
 }
